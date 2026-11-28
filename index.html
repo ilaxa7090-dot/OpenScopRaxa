@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenScopRaxa</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px 15px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+main {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #1d293b;
+  border-radius: 18px;
+}
+h1 { color: #66aaff; text-align: center; }
+p { color: #cbd5e1; }
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  font-size: 16px;
+}
+input { border: 1px solid #64748b; }
+button {
+  background: #2463eb;
+  color: white;
+  border: 0;
+  font-weight: bold;
+}
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #26364d;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>OpenScopRaxa</h1>
+<p>Проверка телефонного номера</p>
+
+<input id="phone" type="tel"
+placeholder="Введите номер телефона">
+
+<button onclick="checkPhone()">
+ПРОВЕРИТЬ НОМЕР
+</button>
+
+<div id="result">
+Результаты появятся здесь.
+</div>
+</main>
+
+<script>
+function checkPhone() {
+  const phone = document.getElementById("phone").value.trim();
+  const digits = phone.replace(/\D/g, "");
+  const result = document.getElementById("result");
+
+  if (digits.length < 7 || digits.length > 15) {
+    result.textContent = "Проверьте номер. Нужно от 7 до 15 цифр.";
+    return;
+  }
+
+  result.innerHTML =
+    "<b>Номер принят.</b><br><br>" +
+    "Формат номера выглядит допустимым.<br>" +
+    "Это ещё не подтверждает, что номер существует или безопасен.<br><br>" +
+    "Поиск публичных жалоб и контактов организаций пока не подключён.";
+}
+</script>
+</body>
+</html>
