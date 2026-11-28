@@ -54,7 +54,8 @@ placeholder="Введите номер телефона">
 
 <button onclick="checkPhone()">
 ПРОВЕРИТЬ НОМЕР
-</button>
+</button <button onclick="searchPublic()">ПОИСК ПУБЛИЧНЫХ УПОМИНАНИЙ</button>
+
 
 <div id="result">
 Результаты появятся здесь.
@@ -78,6 +79,18 @@ function checkPhone() {
     "Это ещё не подтверждает, что номер существует или безопасен.<br><br>" +
     "Поиск публичных жалоб и контактов организаций пока не подключён.";
 }
-</script>
+</script>function searchPublic() {
+    const phone = document.getElementById("phone").value.trim();
+
+      if (!phone) {
+          alert("Сначала введи номер телефона");
+              return;
+                }
+
+                  const query = encodeURIComponent('"' + phone + '" спам мошенничество');
+                    window.open("https://html.duckduckgo.com/html/?q=" + query, "_blank");
+                    }
+                    
+}
 </body>
 </html>
